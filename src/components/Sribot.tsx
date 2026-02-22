@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, Bot } from "lucide-react";
+import { motion } from "framer-motion";
+import { Send, Bot } from "lucide-react";
 import { API_BASE } from "@/config/api";
 
 interface Message {
@@ -9,7 +9,6 @@ interface Message {
 }
 
 const Sribot = () => {
-  const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([
     { role: "bot", text: "Hi! I'm Sribot 🤖 — your AI assistant from SrisriTech. How can I help you today?" },
@@ -46,28 +45,43 @@ const Sribot = () => {
   };
 
   return (
-    <>
-      {/* Floating button */}
-      <motion.button
-        onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full btn-glow flex items-center justify-center animate-pulse-glow"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        aria-label="Open Sribot chat"
-      >
-        {open ? <X className="w-6 h-6 text-primary-foreground" /> : <MessageCircle className="w-6 h-6 text-primary-foreground" />}
-      </motion.button>
-
-      {/* Chat window */}
-      <AnimatePresence>
-        {open && (
+    <section className="py-24 lg:py-32 relative">
+      <div className="orb orb-3" />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Left: description */}
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-6 z-50 w-[340px] sm:w-[380px] glass-strong rounded-2xl glow-border overflow-hidden flex flex-col"
-            style={{ maxHeight: "500px" }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="text-primary text-sm font-medium uppercase tracking-wider">AI Assistant</span>
+            <h2 className="font-display text-3xl lg:text-5xl font-bold mt-3 mb-6">
+              Meet <span className="gradient-text">Sribot</span>
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              Our intelligent AI assistant is ready to answer your questions about our services, 
+              AI capabilities, and how we can help transform your business. Try asking about 
+              automation, analytics, or any of our solutions.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {["AI Automation", "Predictive Analytics", "Data Engineering"].map((tag) => (
+                <span key={tag} className="text-xs px-4 py-2 rounded-full glass border border-primary/20 text-muted-foreground">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: chat panel */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="glass-strong rounded-2xl glow-border overflow-hidden flex flex-col"
+            style={{ height: "480px" }}
           >
             {/* Header */}
             <div className="gradient-bg px-5 py-4 border-b border-border/50 flex items-center gap-3">
@@ -76,12 +90,13 @@ const Sribot = () => {
               </div>
               <div>
                 <h4 className="font-display font-semibold text-sm text-foreground">Sribot</h4>
-                <span className="text-xs text-muted-foreground">AI Assistant</span>
+                <span className="text-xs text-muted-foreground">AI Assistant • Online</span>
               </div>
+              <div className="ml-auto w-2 h-2 rounded-full bg-accent animate-pulse" />
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3" style={{ maxHeight: "340px" }}>
+            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.map((msg, i) => (
                 <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                   <div
@@ -97,7 +112,7 @@ const Sribot = () => {
               ))}
               {typing && (
                 <div className="flex justify-start">
-                  <div className="bg-muted px-4 py-2.5 rounded-2xl rounded-bl-sm text-sm text-muted-foreground">
+                  <div className="bg-muted px-4 py-2.5 rounded-2xl rounded-bl-sm text-sm">
                     <span className="inline-flex gap-1">
                       <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                       <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
@@ -132,9 +147,9 @@ const Sribot = () => {
               </form>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+        </div>
+      </div>
+    </section>
   );
 };
 

@@ -19,12 +19,12 @@ const Index = () => {
         <Hero />
         <Services />
         <HowItWorks />
+        <Sribot />
         <CaseStudies />
         <TechStack />
         <Contact />
       </main>
       <Footer />
-      <Sribot />
       <LeadFormPopup />
     </div>
   );

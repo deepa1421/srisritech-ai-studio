@@ -51,6 +51,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "surface-light": {
+          DEFAULT: "hsl(var(--surface-light))",
+          foreground: "hsl(var(--surface-light-foreground))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -85,12 +89,8 @@ export default {
           "50%": { transform: "translateY(-10px)" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(217 91% 60% / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(217 91% 60% / 0.6)" },
-        },
-        "counter": {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(210 100% 55% / 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsl(210 100% 55% / 0.6)" },
         },
       },
       animation: {
@@ -99,7 +99,6 @@ export default {
         "fade-up": "fade-up 0.6s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
-        "counter": "counter 0.5s ease-out forwards",
       },
     },
   },

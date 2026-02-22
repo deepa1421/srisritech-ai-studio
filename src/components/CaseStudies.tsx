@@ -67,8 +67,8 @@ const studies = [
 
 const CaseStudies = () => {
   return (
-    <section id="case-studies" className="py-24 lg:py-32 relative">
-      <div className="absolute inset-0 section-grid opacity-20 pointer-events-none" />
+    <section id="case-studies" className="py-24 lg:py-32 relative section-light">
+      <div className="absolute inset-0 section-grid-light opacity-30 pointer-events-none" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -78,8 +78,8 @@ const CaseStudies = () => {
           className="text-center mb-16"
         >
           <span className="text-primary text-sm font-medium uppercase tracking-wider">Case Studies</span>
-          <h2 className="font-display text-3xl lg:text-5xl font-bold mt-3">
-            Proven <span className="gradient-text">Results</span>
+          <h2 className="font-display text-3xl lg:text-5xl font-bold mt-3 text-surface-light-foreground">
+            Proven <span className="gradient-text-dark">Results</span>
           </h2>
         </motion.div>
 
@@ -91,21 +91,21 @@ const CaseStudies = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass rounded-2xl p-8 gradient-border glow-border-hover hover:-translate-y-1 transition-all duration-300"
+              className="bg-background/5 backdrop-blur-sm rounded-2xl p-8 border border-primary/10 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
             >
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl gradient-bg-light flex items-center justify-center">
                   <s.icon className="w-6 h-6 text-primary" />
                 </div>
                 <div className="text-right">
-                  <div className="font-display text-3xl font-bold gradient-text">
+                  <div className="font-display text-3xl font-bold gradient-text-dark">
                     <CountUp end={s.metric} suffix={s.suffix} />
                   </div>
-                  <span className="text-xs text-muted-foreground">{s.label}</span>
+                  <span className="text-xs text-surface-light-foreground/60">{s.label}</span>
                 </div>
               </div>
-              <h3 className="font-display text-xl font-semibold text-foreground mb-2">{s.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{s.description}</p>
+              <h3 className="font-display text-xl font-semibold text-surface-light-foreground mb-2">{s.title}</h3>
+              <p className="text-surface-light-foreground/60 text-sm leading-relaxed">{s.description}</p>
             </motion.div>
           ))}
         </div>
